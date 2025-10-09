@@ -1,10 +1,10 @@
 import { Pet } from "./schema.js"
 
-export const updatePet = async (id, idade, status) => {
+export const updatePet = async (id, idade, status ) => {
     try {
         const updatedPet = await Pet.findByIdAndUpdate(
             id,
-            { idade, status },
+            { idade, status  },
             { new:true, runValidators:true }
         )
         return updatedPet

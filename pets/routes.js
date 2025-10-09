@@ -27,7 +27,7 @@ routesPet.post('/Pet', async (req, res) => {
 
 routesPet.put('/Pet/:id', async (req, res) => {
     const { id } = req.params
-    const { nome, especie, idade,status } = req.body
+    const { idade,status } = req.body
     const updatedPet = await updatePet(id, nome, especie, idade, status)
     if(updatedPet) {
         return res.status(200).send({ message: 'Pet atualizado com sucesso', pet: updatedPet })
