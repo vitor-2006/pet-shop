@@ -3,7 +3,7 @@ import { getPet } from './get.js'
 import { createPet } from './post.js';
 import { updatePet } from "./put.js"
 import { deletePet } from './delete.js';
-import { pesqPornome, pesqPorespecie, pesqPoridade, pesqPorstatus } from './pesquisa.js'
+import { pesqPorNome, pesqPorEspecie, pesqPorIdade, pesqPorStatus } from './pesquisa.js'
 
 const routesPet  = express.Router();
 
@@ -50,13 +50,13 @@ routesPet.get('/Pet/search', async (req, res) => {
     const { nome, especie, idade, status } = req.query
     let searchPet 
     if(nome) {
-       searchPet = await pesqPornome(nome)
+       searchPet = await pesqPorNome(nome)
     } else if(especie) {
-        searchPet = await pesqPorespecie(especie)
+        searchPet = await pesqPorEspecie(especie)
     } else if(idade) {
-        searchPet = await pesqPoridade(idade)
+        searchPet = await pesqPorIdade(idade)
     }else if(status) {
-        searchPet = await pesqPorstatus(status)
+        searchPet = await pesqPorStatus(status)
     }
     if(searchPet) {
         return res.status(200).send(searchPet)
