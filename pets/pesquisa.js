@@ -18,6 +18,7 @@ export const pesqPorNome = async (nome) => {
 
 export const pesqPorEspecie = async (especie) => {
     try {
+
       const safeEspecie = escapeRegex(especie);
       return await Pet.find({ especie: { $regex: safeEspecie, $options: "i" } }).exec();
     } catch (error) {
@@ -28,6 +29,7 @@ export const pesqPorEspecie = async (especie) => {
 
 export const pesqPorIdade = async (idade) => {
     try {
+
       return await Pet.find({ idade: idade }).exec();
     } catch (error) {
       console.error('Erro ao pesquisar Pet', error.message);
@@ -37,6 +39,7 @@ export const pesqPorIdade = async (idade) => {
 
 export const pesqPorStatus = async (status) => {
     try {
+      
       const safeStatus = escapeRegex(status);
       return await Pet.find({ status: { $regex: safeStatus, $options: "i" } }).exec();
     } catch (error) {
