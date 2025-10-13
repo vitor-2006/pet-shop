@@ -16,7 +16,7 @@ routesPet.get('/Pet', async (req, res) => {
     }
 });
 
-routesPet.post('/Pet', async (req, res) => {
+routesPet.post('/pet', async (req, res) => {
     const { nome, especie, idade, status } = req.body
     const newPet = await createPet(nome, especie, idade, status)
     if(!newPet) {
@@ -25,7 +25,7 @@ routesPet.post('/Pet', async (req, res) => {
     return res.status(201).send({ message: 'Pet criado com sucesso', pet: newPet })
 });
 
-routesPet.put('/Pet/:id', async (req, res) => {
+routesPet.put('/pet/:id', async (req, res) => {
     const { id } = req.params
     const { idade,status } = req.body
     const updatedPet = await updatePet(id, nome, especie, idade, status)
@@ -36,7 +36,7 @@ routesPet.put('/Pet/:id', async (req, res) => {
     }
 });
 
-routesPet.delete('/Pet/:id', async (req, res) => {
+routesPet.delete('/pet/:id', async (req, res) => {
     const { id } = req.params
     const deletedPet = deletePet(id)
     if(deletedPet) {
@@ -46,7 +46,7 @@ routesPet.delete('/Pet/:id', async (req, res) => {
     }
 });
 
-routesPet.get('/Pet/search', async (req, res) => {
+routesPet.get('/pet/search', async (req, res) => {
     const { nome, especie, idade, status } = req.query
     let searchPet 
     if(nome) {
