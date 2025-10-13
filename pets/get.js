@@ -1,6 +1,6 @@
 import { Pet } from "./schema.js"
 
-export const getPet = async (req, res) => {
+export const getPet = async () => {
     try {
         return await Pet.find()
     } catch (error) {
