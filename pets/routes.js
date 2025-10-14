@@ -7,7 +7,7 @@ import { pesqPorNome, pesqPorEspecie, pesqPorIdade, pesqPorStatus } from './pesq
 
 const routesPet  = express.Router();
 
-routesPet.get('/Pet', async (req, res) => {
+routesPet.get('/pet', async (req, res) => {
     const Pets = await getPet()
     if(Pets) {
         return res.status(200).send(Pets)
@@ -28,7 +28,7 @@ routesPet.post('/pet', async (req, res) => {
 routesPet.put('/pet/:id', async (req, res) => {
     const { id } = req.params
     const { idade,status } = req.body
-    const updatedPet = await updatePet(id, nome, especie, idade, status)
+    const updatedPet = await updatePet(id, idade, status)
     if(updatedPet) {
         return res.status(200).send({ message: 'Pet atualizado com sucesso', pet: updatedPet })
     } else {

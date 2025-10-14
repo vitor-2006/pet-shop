@@ -7,7 +7,7 @@ function escapeRegex(text) {
 export const pesqPorNome = async (nome) => {
     try {
       const safeNome = escapeRegex(nome);
-      return await Pet.find({ Nome: { $regex: safeNome, $options: "i" } }).exec();
+      return await Pet.find({ nome: { $regex: safeNome, $options: "i" } }).exec();
     } catch (error) {
       console.error('Erro ao pesquisar Pet', error.message);
       throw error;
