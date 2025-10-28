@@ -4,10 +4,11 @@ import { createPet } from './post.js';
 import { updatePet } from "./put.js"
 import { deletePet } from './delete.js';
 import { pesqPorNome, pesqPorEspecie, pesqPorIdade, pesqPorStatus } from './pesquisa.js'
+import { middleWare } from '../middleware/authentication.js';
 
 const routesPet  = express.Router();
 
-routesPet.get('/pet', async (req, res) => {
+routesPet.get('/pet', middleWare, async (req, res) => {
     const Pets = await getPet()
     if(Pets) {
         return res.status(200).send(Pets)
@@ -16,7 +17,7 @@ routesPet.get('/pet', async (req, res) => {
     }
 });
 
-routesPet.post('/pet', async (req, res) => {
+routesPet.post('/pet', middleWare, async (req, res) => {
     const { nome, especie, idade, status } = req.body
     const newPet = await createPet(nome, especie, idade, status)
     if(!newPet) {
@@ -25,7 +26,7 @@ routesPet.post('/pet', async (req, res) => {
     return res.status(201).send({ message: 'Pet criado com sucesso', pet: newPet })
 });
 
-routesPet.put('/pet/:id', async (req, res) => {
+routesPet.put('/pet/:id', middleWare, async (req, res) => {
     const { id } = req.params
     const { idade,status } = req.body
     const updatedPet = await updatePet(id, idade, status)
@@ -36,7 +37,7 @@ routesPet.put('/pet/:id', async (req, res) => {
     }
 });
 
-routesPet.delete('/pet/:id', async (req, res) => {
+routesPet.delete('/pet/:id', middleWare, async (req, res) => {
     const { id } = req.params
     const deletedPet = deletePet(id)
     if(deletedPet) {
@@ -46,7 +47,7 @@ routesPet.delete('/pet/:id', async (req, res) => {
     }
 });
 
-routesPet.get('/pet/search', async (req, res) => {
+routesPet.get('/pet/search', middleWare, async (req, res) => {
     const { nome, especie, idade, status } = req.query
     let searchPet 
     if(nome) {
